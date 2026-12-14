@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#E8590C">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Math Stars">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<title>Math Stars — Primary 1, Term 1</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#FFF8E1;font-family:'Baloo 2',system-ui,sans-serif;color:#2B3A55;min-height:100vh}
+button{font-family:inherit;cursor:pointer;color:#2B3A55}
+.emo{font-family:'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif;line-height:1}
+header{height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 28px;background:#fff;border-bottom:3px solid #FFE08A;gap:12px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand b{font-size:28px;font-weight:800;color:#E8590C}
+.brand .emo{font-size:36px}
+.muted{color:#5C6F8F;font-weight:700}
+main{max-width:1000px;margin:0 auto;padding:26px}
+h1{margin:0;font-size:clamp(30px,5vw,46px);line-height:1.1;font-weight:800}
+.units{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px;margin:22px 0}
+.card{border:0;background:#fff;border-radius:28px;padding:0;overflow:hidden;text-align:center;display:flex;flex-direction:column;box-shadow:0 6px 0 #FFE08A;transition:transform .15s}
+.card:active{transform:translateY(4px);box-shadow:0 2px 0 #FFE08A}
+.card .top{height:116px;display:grid;place-items:center;position:relative}
+.card .top .emo{font-size:70px}
+.card .num{position:absolute;top:10px;left:12px;background:#fff;border-radius:99px;font-weight:800;font-size:18px;padding:2px 12px}
+.card .name{padding:12px 12px 16px;font-size:22px;font-weight:800;line-height:1.15}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.home{border:0;background:#fff;border-radius:99px;width:56px;height:56px;font-size:28px;box-shadow:0 4px 0 #FFE08A}
+.path{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.step{width:30px;height:30px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:17px;border:3px solid #FFE08A}
+.step.cur{border-color:#E8590C;transform:scale(1.15)}
+.step.done{border-color:#FFD43B;background:#FFF3BF}
+.stage{background:#fff;border-radius:32px;padding:22px;box-shadow:0 6px 0 #FFE08A;display:flex;flex-direction:column;gap:16px;align-items:center}
+.ask{display:flex;align-items:center;gap:14px;justify-content:center;flex-wrap:wrap;text-align:center}
+.ask h2{margin:0;font-size:30px;font-weight:800;line-height:1.2}
+.spk{width:64px;height:64px;border-radius:50%;border:0;background:#4DABF7;color:#fff;font-size:30px;flex:none;box-shadow:0 4px 0 #1C7ED6}
+.spk:active{transform:translateY(3px);box-shadow:0 1px 0 #1C7ED6}
+.vis{display:flex;flex-direction:column;align-items:center;gap:10px;background:#F4F9FF;border-radius:28px;padding:16px;width:100%;max-width:560px;min-height:120px;justify-content:center}
+.grp{display:flex;flex-direction:column;align-items:center;gap:2px}
+.grp .row{display:flex;gap:6px;justify-content:center}
+.it{font-size:46px}
+.it.gone{opacity:.22;filter:grayscale(1)}
+.grp.sm .it{font-size:26px}.grp.sm .row{gap:3px}.grp.sm{gap:0}
+.pl{font-size:40px;font-weight:800;color:#E8590C}
+.pair{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:center}
+.eq{font-size:54px;font-weight:800;letter-spacing:2px}
+.gap{color:#E8590C;border-bottom:5px solid #E8590C;display:inline-block;min-width:44px;text-align:center}
+.sent{font-size:30px;font-weight:800;text-align:center;line-height:1.3}
+.bigNum{font-size:110px;font-weight:800;line-height:1;color:#E8590C}
+.big0{font-size:100px}
+.bond{display:flex;flex-direction:column;align-items:center;gap:6px}
+.bond .legs{display:flex;gap:44px}
+.bc{width:78px;height:78px;border-radius:50%;border:5px solid #4DABF7;background:#fff;display:grid;place-items:center;font-size:42px;font-weight:800}
+.bc.top{border-color:#E8590C}
+.bc .gap{border:0;min-width:0}
+.rowline{display:flex;gap:8px;justify-content:center}
+.rowline .it{font-size:48px}
+.stackv{display:flex;flex-direction:column;gap:4px;align-items:center}
+.stackv .it{font-size:48px}
+.tag{font-size:22px;font-weight:800;color:#5C6F8F}
+.tags{display:flex;justify-content:space-between;width:100%;max-width:380px}
+.ring{display:inline-block;border:5px solid #E8590C;border-radius:50%;padding:4px;background:#FFF3BF}
+.gr{display:flex;gap:14px;align-items:flex-end;justify-content:center}
+.gr .col{display:flex;flex-direction:column;align-items:center;gap:4px}
+.gr .stack{display:flex;flex-direction:column-reverse;justify-content:flex-start;height:252px;border-bottom:4px solid #2B3A55;padding:0 4px}
+.gr .gi{font-size:28px;height:31px;display:block}
+.gr .lab{font-size:36px}
+.dot{display:inline-block;width:30px;height:30px;border-radius:50%;vertical-align:middle;margin-right:8px;border:3px solid rgba(0,0,0,.15)}
+svg.bars{width:100%;max-width:440px;height:auto}
+svg.cl{width:100%;height:auto;max-width:230px}
+svg.nl{width:100%;height:auto;max-width:520px}
+.opts{display:grid;gap:14px;width:100%}
+.opt{border:4px solid #FFE08A;background:#fff;border-radius:24px;min-height:84px;font-size:30px;font-weight:800;padding:8px;display:grid;place-items:center;transition:transform .12s}
+.opts.nums .opt{font-size:52px;min-height:96px}
+.opts.pics .opt{min-height:140px;padding:10px}
+.opts.pics .opt svg.cl{max-width:150px}
+.opts.words .opt{font-size:28px;min-height:84px}
+.opt:hover:not(:disabled){border-color:#4DABF7}
+.opt:active:not(:disabled){transform:scale(.96)}
+.opt.right{border-color:#40C057;background:#EBFBEE;animation:pop .35s}
+.opt.wrong{border-color:#FA5252;background:#FFF5F5;opacity:.45;animation:shake .35s}
+.opt.glow{animation:glow 1s infinite}
+.opt:disabled{cursor:default}
+.fb{min-height:70px;display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;width:100%}
+.msg{font-size:32px;font-weight:800}
+.msg.ok{color:#2B8A3E}.msg.no{color:#E03131}
+.hint{background:#FFF3BF;border-radius:20px;padding:10px 18px;font-size:24px;font-weight:700;text-align:center}
+.go{border:0;background:#40C057;color:#fff;border-radius:99px;font-size:28px;font-weight:800;padding:10px 40px;min-height:64px;box-shadow:0 5px 0 #2B8A3E}
+.go:active{transform:translateY(3px);box-shadow:0 2px 0 #2B8A3E}
+.end{text-align:center;padding:24px 0}
+.end h1{font-size:52px}
+.trophy{font-size:120px;animation:bounce 1.2s infinite}
+.stars{font-size:52px;letter-spacing:4px;margin:8px 0}
+.endbtns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+.ghost{border:0;background:#fff;border-radius:99px;font-size:24px;font-weight:800;padding:10px 30px;min-height:60px;box-shadow:0 5px 0 #FFE08A}
+.conf{position:fixed;top:-40px;font-size:30px;pointer-events:none;animation:fall linear forwards;z-index:9}
+.toast{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:560px;margin:0 auto;background:#2B3A55;color:#fff;border-radius:16px;padding:14px 16px;font-size:16px;line-height:1.35;z-index:10}
+.toast button{margin-left:8px;border:0;border-radius:99px;background:#FFD43B;font-weight:800;padding:6px 16px;min-height:36px}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+@keyframes pop{0%{transform:scale(1)}50%{transform:scale(1.08)}100%{transform:scale(1)}}
+@keyframes glow{0%,100%{border-color:#FFE08A}50%{border-color:#40C057;box-shadow:0 0 0 6px #D3F9D8}}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+@keyframes in{from{transform:scale(.9);opacity:0}to{transform:scale(1);opacity:1}}
+.in{animation:in .25s ease-out}
+/* phone layout */
+@media (max-width:720px){
+ header{height:58px;padding:0 14px} .brand b{font-size:22px} .brand .emo{font-size:28px} header>.muted{font-size:13px}
+ main{padding:12px 12px 24px} h1{font-size:28px}
+ .units{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
+ .card .top{height:96px} .card .top .emo{font-size:56px} .card .num{font-size:14px;padding:1px 9px} .card .name{font-size:18px;padding:8px 8px 12px}
+ .bar{margin-bottom:10px;gap:6px} .home{width:46px;height:46px;font-size:22px} .path{gap:4px} .step{width:20px;height:20px;border-width:2px}
+ .stage{padding:14px 10px;gap:12px;border-radius:26px} .ask{gap:10px} .ask h2{font-size:22px} .spk{width:52px;height:52px;font-size:24px}
+ .vis{padding:10px 6px;border-radius:22px;gap:8px}
+ .it{font-size:36px}.grp .row{gap:3px}.grp.sm .it{font-size:20px}
+ .eq{font-size:40px}.sent{font-size:24px}.bigNum{font-size:88px}.pl{font-size:30px}
+ .bc{width:62px;height:62px;font-size:34px}.bond .legs{gap:30px}
+ .rowline{gap:4px}.rowline .it,.stackv .it{font-size:38px}
+ .gr{gap:6px}.gr .stack{height:216px;padding:0 1px}.gr .gi{font-size:24px;height:26.5px}.gr .lab{font-size:30px}
+ .opts{gap:10px} .opt{min-height:66px;font-size:22px;border-radius:18px;border-width:3px;padding:6px}
+ .opts.nums .opt{font-size:44px;min-height:84px}
+ .opts.pics.gopt{grid-template-columns:minmax(0,1fr)!important}.opts.pics.gopt .opt{min-height:70px}
+ .opts.pics .opt{min-height:112px;padding:6px}.opts.pics .opt svg.cl{max-width:96px}
+ .opts.words .opt{font-size:21px;min-height:70px}
+ .msg{font-size:26px} .go{font-size:24px;padding:8px 30px;min-height:56px} .fb{min-height:58px;gap:12px} .hint{font-size:20px}
+ .end h1{font-size:38px} .trophy{font-size:96px}
+}
+button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);-webkit-user-select:none;user-select:none}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><span class="emo">➕</span><b>Math Stars</b></div>
+  <div class="muted">Primary 1 · Term 1</div>
+</header>
+<main id="app"></main>
+<script>
+// ---------- helpers ----------
+function R(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=R(0,i),t=a[i];a[i]=a[j];a[j]=t}return a}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
+function pick1(a){return a[R(0,a.length-1)]}
+function span(e,c){return '<span class="emo '+(c||'')+'">'+e+'</span>'}
+
+// ---------- things to count ----------
+var ITEMS=[{e:'🍎',s:'apple',p:'apples'},{e:'🎈',s:'balloon',p:'balloons'},{e:'🐟',s:'fish',p:'fish'},{e:'🐱',s:'cat',p:'cats'},{e:'🐶',s:'dog',p:'dogs'},
+ {e:'🦆',s:'duck',p:'ducks'},{e:'🦋',s:'butterfly',p:'butterflies'},{e:'🚗',s:'car',p:'cars'},{e:'🌸',s:'flower',p:'flowers'},{e:'🐦',s:'bird',p:'birds'},
+ {e:'⭐',s:'star',p:'stars'},{e:'🍌',s:'banana',p:'bananas'},{e:'🐞',s:'ladybug',p:'ladybugs'},{e:'🍓',s:'strawberry',p:'strawberries'},{e:'🐝',s:'bee',p:'bees'},{e:'⚽',s:'ball',p:'balls'}];
+function item(not){var it;do{it=pick1(ITEMS)}while(not&&it===not);return it}
+function noun(it,n){return n===1?it.s:it.p}
+// group of n pictures in rows of 5; the last `gone` are faded
+function grp(e,n,o){o=o||{};var gone=o.gone||0,h='<div class="grp'+(o.sm?' sm':'')+'">';
+  for(var i=0;i<n;i+=5){h+='<div class="row">';for(var j=i;j<Math.min(n,i+5);j++)h+=span(e,'it'+(j>=n-gone?' gone':''));h+='</div>'}
+  return h+'</div>'}
+function eqHtml(t){return '<div class="eq">'+t+'</div>'}
+var GAP='<span class="gap">?</span>';
+
+// ---------- question building ----------
+function NO(a,lo,hi,n){var c=[];for(var v=Math.max(lo,a-3);v<=Math.min(hi,a+3);v++)if(v!==a)c.push(v);c=shuffle(c).slice(0,n-1);c.push(a);return shuffle(c).map(function(v){return{k:String(v),h:String(v)}})}
+function Q(o){o.cls=o.cls||'nums';o.id=o.id||(o.say+'|'+o.a);o.fill=/class="gap"/.test(o.vis||'');return o}
+function numQ(head,say,vis,a,lo,hi,n,full,hint){return Q({head:head,say:say,vis:vis,opts:NO(a,lo,hi,n),a:String(a),full:full,hint:hint,cls:'nums'})}
+function listQ(head,say,vis,list,a,full,hint,cls){return Q({head:head,say:say,vis:vis,opts:shuffle(list),a:a,full:full,hint:hint,cls:cls||'words'})}
+
+// ---------- drawings ----------
+var COL=[{n:'red',c:'#FA5252'},{n:'blue',c:'#339AF0'},{n:'green',c:'#40C057'},{n:'yellow',c:'#FCC419'},{n:'purple',c:'#9775FA'},{n:'orange',c:'#FF922B'}];
+function colOpt(c){return{k:c.n,h:'<span class="dot" style="background:'+c.c+'"></span>'+c.n}}
+// bars: rows=[{c:colour,len:blocks}], blocks=true draws unit squares
+function bars(rows,blocks){var U=34,mx=0;rows.forEach(function(r){mx=Math.max(mx,r.len)});var W=mx*U+16,H=rows.length*44+8,s='<svg class="bars" viewBox="0 0 '+W+' '+H+'" role="img">';
+  s+='<line x1="8" y1="2" x2="8" y2="'+(H-2)+'" stroke="#adb5bd" stroke-width="2" stroke-dasharray="5 4"/>';
+  rows.forEach(function(r,i){var y=8+i*44;s+='<rect x="8" y="'+y+'" width="'+(r.len*U)+'" height="30" rx="9" fill="'+r.c.c+'" stroke="rgba(0,0,0,.2)" stroke-width="2"/>';
+    if(blocks)for(var k=1;k<r.len;k++)s+='<line x1="'+(8+k*U)+'" y1="'+y+'" x2="'+(8+k*U)+'" y2="'+(y+30)+'" stroke="#fff" stroke-width="3"/>'});
+  return s+'</svg>'}
+function clock(h,m){var s='<svg class="cl" viewBox="0 0 100 100" role="img"><circle cx="50" cy="50" r="47" fill="#fff" stroke="#1C7ED6" stroke-width="5"/>';
+  for(var n=1;n<=12;n++){var r=n*Math.PI/6;s+='<text x="'+(50+36*Math.sin(r)).toFixed(1)+'" y="'+(50-36*Math.cos(r)+3.6).toFixed(1)+'" text-anchor="middle" font-size="10" font-weight="800" fill="#2B3A55" font-family="Baloo 2,Arial">'+n+'</text>'}
+  function hand(deg,len,w,col){var r=deg*Math.PI/180;return '<line x1="50" y1="50" x2="'+(50+len*Math.sin(r)).toFixed(2)+'" y2="'+(50-len*Math.cos(r)).toFixed(2)+'" stroke="'+col+'" stroke-width="'+w+'" stroke-linecap="round"/>'}
+  s+=hand(((h%12)+m/60)*30,22,5.5,'#E8590C')+hand(m*6,33,3.5,'#1C7ED6')+'<circle cx="50" cy="50" r="3.5" fill="#2B3A55"/></svg>';return s}
+// number line from lo..lo+10 with hidden number(s)
+function numline(lo,hid){var s='<svg class="nl" viewBox="0 0 340 70" role="img"><line x1="10" y1="26" x2="330" y2="26" stroke="#2B3A55" stroke-width="4" stroke-linecap="round"/>';
+  for(var i=0;i<=10;i++){var x=15+i*31,v=lo+i;s+='<line x1="'+x+'" y1="16" x2="'+x+'" y2="36" stroke="#2B3A55" stroke-width="3"/>';
+    if(v===hid)s+='<rect x="'+(x-13)+'" y="40" width="26" height="26" rx="6" fill="#FFF3BF" stroke="#E8590C" stroke-width="3"/><text class="gap" x="'+x+'" y="60" text-anchor="middle" font-size="18" font-weight="800" fill="#E8590C" font-family="Baloo 2,Arial" style="border:0">?</text>';
+    else s+='<text x="'+x+'" y="60" text-anchor="middle" font-size="16" font-weight="800" fill="#2B3A55" font-family="Baloo 2,Arial">'+v+'</text>'}
+  return s+'</svg>'}
+function bond(top,a){return '<div class="bond"><div class="bc top">'+top+'</div><div class="legs"><div class="bc">'+a+'</div><div class="bc"><span class="gap">?</span></div></div></div>'}
+
+// ---------- chapter question generators ----------
+var ORD=['1st','2nd','3rd','4th','5th','6th'],ORDW=['first','second','third','fourth','fifth','sixth'];
+var ANIM=['🐶','🐱','🐭','🐰','🦊','🐻','🐼','🐨','🐯','🦁','🐮','🐷','🐸','🐵'];
+var FRUIT=['🍎','🍌','🍇','🍉','🍊','🍓','🍒','🥝','🍍','🍐'];
+
+// ---- Chapter 1: Numbers up to 10
+function g1count(){var N=R(1,10),it=item();return numQ('How many?','How many '+it.p+' can you see?',grp(it.e,N),N,1,10,3,'There '+(N===1?'is ':'are ')+N+' '+noun(it,N)+'.','Touch each one and count: one, two, three.')}
+function g1match(){var N=R(1,10),it=item(),c=[N];shuffle([N-2,N-1,N+1,N+2]).forEach(function(v){if(c.length<3&&v>=1&&v<=10)c.push(v)});
+  var opts=shuffle(c).map(function(v){return{k:String(v),h:grp(it.e,v,{sm:1})}});
+  return Q({head:'Which picture shows this number?',say:'Which picture shows '+N+'?',vis:'<div class="bigNum">'+N+'</div>',opts:opts,a:String(N),cls:'pics gopt',full:'Yes! That is '+N+'.',hint:'Count the pictures in each box.'})}
+function g1bond(){var T=R(5,10),a=R(1,T-1),b=T-a;return Q({head:'What two numbers make '+T+'?',say:T+' is made of '+a+' and what?',vis:bond(T,a),opts:NO(b,0,10,3),a:String(b),full:a+' and '+b+' make '+T+'.',hint:'Start at '+a+' and count up to '+T+'.'})}
+function g1bigger(){var a=R(1,10),b;do{b=R(1,10)}while(b===a);var big=R(0,1)===0,ans=big?Math.max(a,b):Math.min(a,b);
+  return Q({head:big?'Which number is bigger?':'Which number is smaller?',say:big?'Which number is bigger?':'Which number is smaller?',vis:'<div class="pair"><div class="bigNum">'+a+'</div><div class="pl">or</div><div class="bigNum">'+b+'</div></div>',opts:shuffle([{k:String(a),h:String(a)},{k:String(b),h:String(b)}]),a:String(ans),cls:'nums',full:ans+' is '+(big?'bigger':'smaller')+' than '+(big?Math.min(a,b):Math.max(a,b))+'.',hint:'Numbers get bigger as you count up: 1, 2, 3...',id:'bs'+a+'-'+b+big})}
+function g1after(){var after=R(0,1)===0,N=after?R(1,9):R(2,10),a=after?N+1:N-1;
+  return numQ(after?'What comes after '+N+'?':'What comes before '+N+'?',after?'What number comes after '+N+'?':'What number comes before '+N+'?',eqHtml(after?N+' , '+GAP:GAP+' , '+N),a,0,10,3,after?a+' comes after '+N+'.':a+' comes before '+N+'.','Count: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10.')}
+function g1zero(){var it=item();return numQ('How many?','How many '+it.p+' are in the basket?',span('🧺','big0')+'<div class="sent">The basket is empty.</div>',0,0,5,3,'Zero! There are no '+it.p+'.','Zero means none.')}
+
+// ---- Chapter 2: What's the position?
+function rowAnimals(n){var a=shuffle(ANIM).slice(0,n);return a}
+function rowHtml(a,ring){var h='<div class="tags"><span class="tag">Front</span><span class="tag">Back</span></div><div class="rowline">';a.forEach(function(e,i){h+=ring===i?'<span class="ring">'+span(e,'it')+'</span>':span(e,'it')});return h+'</div>'}
+function g2find(){var n=R(4,6),a=rowAnimals(n),front=R(0,1)===0,k=R(1,n),idx=front?k-1:n-k;
+  var others=shuffle(a.filter(function(x,i){return i!==idx})).slice(0,2),opts=shuffle([a[idx]].concat(others)).map(function(e){return{k:e,h:span(e,'it')}});
+  return Q({head:'Tap the '+ORD[k-1]+' from the '+(front?'front':'back'),say:'Which animal is '+ORDW[k-1]+' from the '+(front?'front':'back')+'?',vis:rowHtml(a),opts:opts,a:a[idx],cls:'pics',full:'Yes! It is '+ORDW[k-1]+' from the '+(front?'front':'back')+'.',hint:'Start counting from the '+(front?'front':'back')+': first, second, third.',id:'f'+a.join('')+front+k})}
+function g2name(){var n=R(4,6),a=rowAnimals(n),front=R(0,1)===0,idx=R(0,n-1),k=front?idx+1:n-idx,c=[k];
+  shuffle([1,2,3,4,5,6].filter(function(x){return x<=n&&x!==k})).slice(0,2).forEach(function(x){c.push(x)});
+  var opts=shuffle(c).map(function(x){return{k:String(x),h:ORD[x-1]}});
+  return Q({head:'What position is the circled animal?',say:'What position is the circled animal from the '+(front?'front':'back')+'?',vis:'<div class="tag">from the '+(front?'front':'back')+'</div>'+rowHtml(a,idx),opts:opts,a:String(k),cls:'nums',full:'It is '+ORDW[k-1]+' from the '+(front?'front':'back')+'.',hint:'Count from the '+(front?'front':'back')+' up to the circled animal.',id:'n'+a.join('')+idx+front})}
+function g2top(){var n=4,f=shuffle(FRUIT).slice(0,n),vert=R(0,1)===0,k=R(1,3),fromStart=R(0,1)===0,idx=fromStart?k-1:n-k,
+  s1=vert?'top':'left',s2=vert?'bottom':'right',side=fromStart?s1:s2,vis;
+  if(vert){vis='<div class="tag">Top</div><div class="stackv">'+f.map(function(e){return span(e,'it')}).join('')+'</div><div class="tag">Bottom</div>'}
+  else vis='<div class="tags"><span class="tag">Left</span><span class="tag">Right</span></div><div class="rowline">'+f.map(function(e){return span(e,'it')}).join('')+'</div>';
+  var others=shuffle(f.filter(function(x,i){return i!==idx})).slice(0,2),opts=shuffle([f[idx]].concat(others)).map(function(e){return{k:e,h:span(e,'it')}});
+  var say=k===1?'Which one is at the '+side+'?':'Which one is '+ORDW[k-1]+' from the '+side+'?';
+  return Q({head:k===1?'Which one is at the '+side+'?':'Which one is '+ORD[k-1]+' from the '+side+'?',say:say,vis:vis,opts:opts,a:f[idx],cls:'pics',full:'Yes! That one is '+(k===1?'at the '+side:ORDW[k-1]+' from the '+side)+'.',hint:'Start from the '+side+' and count.',id:'t'+f.join('')+vert+k+fromStart})}
+
+// ---- Chapter 3: Addition
+function addVis(it,a,b){return '<div class="pair">'+grp(it.e,a)+'<div class="pl">+</div>'+grp(it.e,b)+'</div>'+eqHtml(a+' + '+b+' = '+GAP)}
+function g3pic(){var a=R(1,6),b=R(1,Math.min(6,10-a)),it=item();return numQ('Add the pictures','What is '+a+' plus '+b+'?',addVis(it,a,b),a+b,1,10,3,a+' plus '+b+' equals '+(a+b)+'.','Count all the '+it.p+' together.')}
+function g3story(){var a=R(1,6),b=R(1,Math.min(6,10-a)),it=item(),w=['come','fly in','join in'][R(0,2)];
+  return numQ('How many now?','There '+(a===1?'is ':'are ')+a+' '+noun(it,a)+'. '+b+' more '+w+'. How many '+it.p+' now?',grp(it.e,a)+'<div class="pl">+ '+b+' more</div>'+grp(it.e,b)+eqHtml(a+' + '+b+' = '+GAP),a+b,1,10,3,'Now there are '+(a+b)+' '+it.p+'.','Put the '+it.p+' together and count them all.')}
+function g3sum(){var a=R(1,9),b=R(1,10-a);return numQ('Add','What is '+a+' plus '+b+'?',eqHtml(a+' + '+b+' = '+GAP),a+b,0,10,3,a+' plus '+b+' equals '+(a+b)+'.','Start at '+a+' and count up '+b+' more.')}
+function g3zero(){var a=R(1,9),it=item(),zeroFirst=R(0,1)===0,l=zeroFirst?0:a,r=zeroFirst?a:0;
+  var vis='<div class="pair">'+(l?grp(it.e,l):span('🧺','big0'))+'<div class="pl">+</div>'+(r?grp(it.e,r):span('🧺','big0'))+'</div>'+eqHtml(l+' + '+r+' = '+GAP);
+  return numQ('Add zero','What is '+l+' plus '+r+'?',vis,a,0,10,3,l+' plus '+r+' equals '+a+'. Adding zero changes nothing.','Zero means none. The number stays the same.')}
+function g3which(){var a=R(1,6),b=R(1,Math.min(5,10-a)),it=item(),opts=[{a:a,b:b}],tries=0;
+  while(opts.length<3&&tries++<30){var x=R(1,6),y=R(1,5);if(x+y<=10&&!opts.some(function(o){return o.a===x&&o.b===y}))opts.push({a:x,b:y})}
+  var list=shuffle(opts).map(function(o){return{k:o.a+'+'+o.b,h:'<div class="pair" style="gap:4px">'+grp(it.e,o.a,{sm:1})+'<span class="pl" style="font-size:24px">+</span>'+grp(it.e,o.b,{sm:1})+'</div>'}});
+  return Q({head:'Which picture shows '+a+' + '+b+'?',say:'Which picture shows '+a+' plus '+b+'?',vis:eqHtml(a+' + '+b),opts:list,a:a+'+'+b,cls:'pics gopt',full:'Yes! '+a+' plus '+b+' equals '+(a+b)+'.',hint:'Look for '+a+' on one side and '+b+' on the other.',id:'w3'+a+b+it.e})}
+
+// ---- Chapter 4: Subtraction
+function g4pic(){var a=R(2,10),b=R(1,a-1),it=item();return numQ('How many are left?',a+' '+it.p+'. '+b+' go away. How many are left?',grp(it.e,a,{gone:b})+eqHtml(a+' − '+b+' = '+GAP),a-b,0,10,3,a+' minus '+b+' equals '+(a-b)+'.','Count the ones that are not faded.')}
+function g4story(){var a=R(3,10),b=R(1,a-1),it=item();return numQ('How many are left?','You have '+a+' '+it.p+'. You give away '+b+'. How many '+it.p+' are left?',grp(it.e,a,{gone:b}),a-b,0,10,3,'Now you have '+(a-b)+' '+noun(it,a-b)+'.','Take away '+b+' from '+a+'.')}
+function g4sum(){var a=R(2,10),b=R(1,a);return numQ('Subtract','What is '+a+' minus '+b+'?',eqHtml(a+' − '+b+' = '+GAP),a-b,0,10,3,a+' minus '+b+' equals '+(a-b)+'.','Start at '+a+' and count back '+b+'.')}
+function g4zero(){var a=R(1,9),sameAns=R(0,1)===0,b=sameAns?a:0,r=a-b;
+  return numQ('Subtract','What is '+a+' minus '+b+'?',eqHtml(a+' − '+b+' = '+GAP),r,0,10,3,a+' minus '+b+' equals '+r+'.',sameAns?'Take all of them away. How many are left?':'Take away none. How many are left?')}
+function g4diff(){var a=R(2,9),b=R(1,a-1),i1=item(),i2=item(i1),sw=R(0,1)===0,x=sw?a:b,y=sw?b:a;
+  return numQ('What is the difference?','What is the difference between the number of '+i1.p+' and '+i2.p+'?','<div class="pair">'+grp(i1.e,x)+'</div><div class="pair">'+grp(i2.e,y)+'</div>',a-b,0,10,3,'The difference is '+(a-b)+'.','Match each one with one. How many are left over?')}
+function g4which(){var a=R(3,10),b=R(1,a-1),it=item(),c=[b];shuffle([b-2,b-1,b+1,b+2]).forEach(function(v){if(c.length<3&&v>=1&&v<a)c.push(v)});
+  if(c.length<2)c.push(b===1?2:1);
+  var list=shuffle(c).map(function(k){return{k:String(k),h:grp(it.e,a,{sm:1,gone:k})}});
+  return Q({head:'Which picture shows '+a+' − '+b+'?',say:'Which picture shows '+a+' minus '+b+'?',vis:eqHtml(a+' − '+b),opts:list,a:String(b),cls:'pics gopt',full:'Yes! '+a+' minus '+b+' equals '+(a-b)+'.',hint:'Count the faded ones. Is it '+b+'?',id:'w4'+a+b+it.e})}
+
+// ---- Chapter 5: Comparing lengths
+var THING=['pencil','ribbon','string','crayon'];
+function pickRows(n,blocks){var cs=shuffle(COL).slice(0,n),lens=shuffle([2,3,4,5,6,7,8,9]).slice(0,n);return cs.map(function(c,i){return{c:c,len:lens[i]}})}
+function g5two(){var rows=pickRows(2),longer=R(0,1)===0,t=pick1(THING),blocks=R(0,1)===0;
+  var best=rows.slice().sort(function(a,b){return longer?b.len-a.len:a.len-b.len})[0];
+  return Q({head:longer?'Which '+t+' is longer?':'Which '+t+' is shorter?',say:'Which '+t+' is '+(longer?'longer':'shorter')+'? The '+rows[0].c.n+' one or the '+rows[1].c.n+' one?',vis:bars(rows,blocks),opts:rows.map(function(r){return colOpt(r.c)}),a:best.c.n,cls:'words',full:'The '+best.c.n+' '+t+' is '+(longer?'longer':'shorter')+'.',hint:'Both start at the same line. Look at where each one ends.',id:'b2'+rows.map(function(r){return r.c.n+r.len}).join('')+longer})}
+function g5three(){var rows=pickRows(3),longest=R(0,1)===0,t=pick1(THING),blocks=R(0,1)===0;
+  var best=rows.slice().sort(function(a,b){return longest?b.len-a.len:a.len-b.len})[0];
+  return Q({head:longest?'Which '+t+' is the longest?':'Which '+t+' is the shortest?',say:'Which '+t+' is the '+(longest?'longest':'shortest')+'?',vis:bars(rows,blocks),opts:rows.map(function(r){return colOpt(r.c)}),a:best.c.n,cls:'words',full:'The '+best.c.n+' '+t+' is the '+(longest?'longest':'shortest')+'.',hint:'All of them start at the same line. Compare where they end.',id:'b3'+rows.map(function(r){return r.c.n+r.len}).join('')+longest})}
+function g5blocks(){var rows=pickRows(1),r=rows[0],t=pick1(THING);
+  return numQ('How many blocks long?','How many blocks long is the '+r.c.n+' '+t+'?',bars(rows,true),r.len,1,10,3,'It is '+r.len+' blocks long.','Count the squares from the dotted line.')}
+
+// ---- Chapter 6: Representing data
+function pickCats(){return shuffle(ITEMS).slice(0,4).map(function(x){return x.e})}
+function graph(cats,counts){var h='<div class="gr">';cats.forEach(function(e,i){h+='<div class="col"><div class="stack">';for(var j=0;j<counts[i];j++)h+=span(e,'gi');h+='</div>'+span(e,'lab')+'</div>'});return h+'</div>'}
+function distinctCounts(n){return shuffle([1,2,3,4,5,6,7,8]).slice(0,n)}
+function g6most(){var cats=pickCats(),cnt=distinctCounts(4),most=R(0,1)===0,t=most?Math.max.apply(null,cnt):Math.min.apply(null,cnt),idx=cnt.indexOf(t);
+  return Q({head:most?'Which has the most?':'Which has the least?',say:most?'Which one has the most?':'Which one has the least?',vis:graph(cats,cnt),opts:cats.map(function(e){return{k:e,h:span(e,'it')}}),a:cats[idx],cls:'pics',full:'Yes! That one has the '+(most?'most':'least')+'.',hint:most?'Find the tallest column.':'Find the shortest column.',id:'g'+cats.join('')+cnt.join('')+most})}
+function g6count(){var cats=pickCats(),cnt=distinctCounts(4),i=R(0,3);
+  var q=numQ('How many?','How many are there in the column with this picture?',graph(cats,cnt)+'<div class="sent">How many '+span(cats[i])+'?</div>',cnt[i],0,9,3,'There are '+cnt[i]+'.','Count each picture in the column, starting at the bottom.');q.id='gc'+cats.join('')+cnt.join('')+i;return q}
+function g6same(){var cats=pickCats(),v=shuffle([1,2,3,4,5,6,7,8]),x=v[0],y=v[1],z=v[2],cnt=shuffle([x,x,y,z]);
+  var pairs=[];for(var i=0;i<4;i++)for(var j=i+1;j<4;j++)pairs.push([i,j]);
+  var good=pairs.filter(function(p){return cnt[p[0]]===cnt[p[1]]})[0],bad=shuffle(pairs.filter(function(p){return cnt[p[0]]!==cnt[p[1]]})).slice(0,2);
+  function lab(p){return{k:cats[p[0]]+cats[p[1]],h:span(cats[p[0]],'it')+' '+span(cats[p[1]],'it')}}
+  return Q({head:'Which two have the same number?',say:'Which two have the same number?',vis:graph(cats,cnt),opts:shuffle([lab(good)].concat(bad.map(lab))),a:cats[good[0]]+cats[good[1]],cls:'pics',full:'Yes! These two are the same.',hint:'Look for two columns that are equally tall.',id:'gs'+cats.join('')+cnt.join('')})}
+function g6more(){var cats=pickCats(),cnt=distinctCounts(4),i=R(0,3),j=(i+R(1,3))%4;if(cnt[i]<cnt[j]){var t=i;i=j;j=t}
+  var q=numQ('How many more?','How many more '+cats[i]+' than '+cats[j]+'?',graph(cats,cnt)+'<div class="sent">'+span(cats[i])+' has how many more than '+span(cats[j])+'?</div>',cnt[i]-cnt[j],0,8,3,'There are '+(cnt[i]-cnt[j])+' more.','Match the columns one by one. How many are left over?');q.id='gm'+cats.join('')+cnt.join('')+i+j;return q}
+
+// ---- Chapter 7: Numbers greater than 10
+function g7count(){var N=R(11,20),it=item();return numQ('How many?','How many '+it.p+' can you see?',grp(it.e,N),N,10,20,3,'There are '+N+' '+it.p+'.','Count the full row of 10 first. Then count on.')}
+function g7ten(){var k=R(1,10),it=item(),vis='<div class="pair">'+grp(it.e,10)+'<div class="pl">and</div>'+grp(it.e,k)+'</div>'+eqHtml('10 + '+k+' = '+GAP);
+  return numQ('Ten and some more','10 and '+k+' make what number?',vis,10+k,10,20,3,'10 and '+k+' make '+(10+k)+'.','Start at 10 and count up '+k+' more.')}
+function g7split(){var N=R(11,20),k=N-10;return Q({head:'Ten and some more',say:N+' is 10 and how many?',vis:bond(N,10),opts:NO(k,0,10,3),a:String(k),full:N+' is 10 and '+k+'.',hint:'Count from 10 up to '+N+'.'})}
+function g7line(){var lo=R(10,10),hid=R(lo+1,lo+9);return numQ('Number line','What number goes in the box?',numline(lo,hid),hid,lo,lo+10,3,'The number is '+hid+'.','Numbers get bigger as you go to the right.')}
+function g7compare(){var a=R(10,20),b;do{b=R(10,20)}while(b===a);var big=R(0,1)===0,ans=big?Math.max(a,b):Math.min(a,b);
+  return Q({head:big?'Which number is bigger?':'Which number is smaller?',say:big?'Which number is bigger?':'Which number is smaller?',vis:'<div class="pair"><div class="bigNum">'+a+'</div><div class="pl">or</div><div class="bigNum">'+b+'</div></div>',opts:shuffle([{k:String(a),h:String(a)},{k:String(b),h:String(b)}]),a:String(ans),cls:'nums',full:ans+' is '+(big?'bigger':'smaller')+'.',hint:'On the number line, bigger numbers are further right.',id:'c7'+a+'-'+b+big})}
+function g7after(){var after=R(0,1)===0,N=after?R(10,19):R(11,20),a=after?N+1:N-1;
+  return numQ(after?'What comes after '+N+'?':'What comes before '+N+'?',after?'What number comes after '+N+'?':'What number comes before '+N+'?',eqHtml(after?N+' , '+GAP:GAP+' , '+N),a,10,20,3,after?a+' comes after '+N+'.':a+' comes before '+N+'.','Count: 10, 11, 12, 13...')}
+
+// ---- Chapter 8: Reading the clock
+function tname(h,half){return half?'half past '+h:h+' o\'clock'}
+function g8read(){var h=R(1,12),half=R(0,1)===1,ans=tname(h,half),h2=h%12+1,h0=h===1?12:h-1,pool=[tname(h,!half),tname(h2,half),tname(h0,half),tname(h2,!half)].filter(function(x){return x!==ans}),
+  c=[ans].concat(shuffle(pool).slice(0,2));
+  return listQ('What time is it?','What time is it?',clock(h,half?30:0),c.map(function(x){return{k:x,h:x}}),ans,'It is '+ans+'.',half?'The long hand is on 6, so it is half past. The short hand is between two numbers: read the smaller one.':'The long hand is on 12, so it is o\'clock. The short hand tells the hour.','words')}
+function g8which(){var h=R(1,12),half=R(0,1)===1,ans=tname(h,half),opts=[{h:h,half:half}],tries=0;
+  while(opts.length<3&&tries++<40){var x=R(1,12),y=R(0,1)===1;if(!opts.some(function(o){return o.h===x&&o.half===y})&&tname(x,y)!==ans)opts.push({h:x,half:y})}
+  var list=shuffle(opts).map(function(o){return{k:tname(o.h,o.half),h:clock(o.h,o.half?30:0)}});
+  return Q({head:'Which clock shows '+ans+'?',say:'Which clock shows '+(half?'half past '+h:h+' o\'clock')+'?',vis:'<div class="sent">'+ans+'</div>',opts:list,a:ans,cls:'pics',full:'Yes! That clock shows '+ans+'.',hint:half?'Look for the long hand on 6.':'Look for the long hand on 12.',id:'cw'+h+half})}
+function g8hand(){var h=R(1,12),half=R(0,1)===1,which=R(0,1)===0;
+  var q=listQ(which?'Which hand shows the hour?':'Which hand shows the minutes?',which?'Which hand shows the hour? The short hand or the long hand?':'Which hand shows the minutes? The short hand or the long hand?',clock(h,half?30:0),[{k:'short',h:'The short hand'},{k:'long',h:'The long hand'}],which?'short':'long',which?'The short hand shows the hour.':'The long hand shows the minutes.','The short hand shows the hour. The long hand shows the minutes.','words');q.id='hand'+h+half+which;return q}
+
+// ---- Chapter 9: Operations with 3 numbers
+function g9add(){var a=R(1,8),b=R(1,Math.min(8,14-a)),c=R(1,Math.min(8,15-a-b));
+  return numQ('Add three numbers','What is '+a+' plus '+b+' plus '+c+'?',eqHtml(a+' + '+b+' + '+c+' = '+GAP),a+b+c,0,18,4,a+' plus '+b+' plus '+c+' equals '+(a+b+c)+'.','First add '+a+' + '+b+' = '+(a+b)+'. Then add '+c+'. Go from left to right.')}
+function g9sub(){var a=R(5,15),b=R(1,Math.min(5,a-2)),c=R(1,Math.min(5,a-b));
+  return numQ('Subtract three numbers','What is '+a+' minus '+b+' minus '+c+'?',eqHtml(a+' − '+b+' − '+c+' = '+GAP),a-b-c,0,15,4,a+' minus '+b+' minus '+c+' equals '+(a-b-c)+'.','First take away: '+a+' − '+b+' = '+(a-b)+'. Then take away '+c+'. Go from left to right.')}
+function g9mix(){var plusLast=R(0,1)===0,a,b,c,t,r,txt,sayTxt;
+  if(plusLast){a=R(3,12);b=R(1,a-1);c=R(1,7);t=a-b;r=t+c;txt=a+' − '+b+' + '+c;sayTxt=a+' minus '+b+' plus '+c}
+  else{a=R(1,8);b=R(1,8);t=a+b;c=R(1,Math.min(t,9));r=t-c;txt=a+' + '+b+' − '+c;sayTxt=a+' plus '+b+' minus '+c}
+  if(r>18||r<0)return g9mix();
+  return numQ('Add and subtract','What is '+sayTxt+'?',eqHtml(txt+' = '+GAP),r,0,18,4,sayTxt+' equals '+r+'.','First do '+(plusLast?a+' − '+b:a+' + '+b)+' = '+t+'. Then '+(plusLast?'add ':'take away ')+c+'. Go from left to right.')}
+function g9story(){var a=R(2,6),b=R(1,4),c=R(1,4),it=item(),tot=a+b+c;while(tot>12){c=R(1,3);tot=a+b+c}
+  return numQ('How many now?','There '+(a===1?'is ':'are ')+a+' '+noun(it,a)+'. '+b+' more come. Then '+c+' more come. How many '+it.p+' now?',grp(it.e,a)+'<div class="pl">+ '+b+' + '+c+'</div>'+eqHtml(a+' + '+b+' + '+c+' = '+GAP),tot,0,15,4,'Now there are '+tot+' '+it.p+'.','Add '+a+' + '+b+' first. Then add '+c+'.')}
+function g9storySub(){var a=R(6,12),b=R(1,3),c=R(1,3),it=item();
+  return numQ('How many are left?','There were '+a+' '+it.p+'. '+b+' went away. Then '+c+' more went away. How many are left?',grp(it.e,a,{gone:b+c})+eqHtml(a+' − '+b+' − '+c+' = '+GAP),a-b-c,0,15,4,(a-b-c)+' '+noun(it,a-b-c)+' are left.','Take away '+b+' first. Then take away '+c+'.')}
+
+// ---------- chapters ----------
+var UNITS=[
+{n:1,title:'Numbers up to 10',emo:'🔢',color:'#FFC9C9',gens:[g1count,g1count,g1match,g1bond,g1bond,g1bigger,g1after,g1zero]},
+{n:2,title:'What\'s the Position?',emo:'📍',color:'#E5DBFF',gens:[g2find,g2find,g2name,g2name,g2top,g2top]},
+{n:3,title:'Addition',emo:'➕',color:'#C3FAE8',gens:[g3pic,g3pic,g3story,g3sum,g3zero,g3which]},
+{n:4,title:'Subtraction',emo:'➖',color:'#FFEC99',gens:[g4pic,g4story,g4sum,g4zero,g4diff,g4which]},
+{n:5,title:'Comparing Lengths',emo:'📏',color:'#D0EBFF',gens:[g5two,g5two,g5three,g5three,g5blocks]},
+{n:6,title:'Representing Data',emo:'📊',color:'#D3F9D8',gens:[g6most,g6count,g6same,g6more]},
+{n:7,title:'Numbers Greater than 10',emo:'🔟',color:'#FFD8A8',gens:[g7count,g7ten,g7split,g7line,g7compare,g7after]},
+{n:8,title:'Reading the Clock',emo:'🕐',color:'#FCC2D7',gens:[g8read,g8read,g8which,g8hand]},
+{n:9,title:'Operations with 3 Numbers',emo:'🧮',color:'#BAC8FF',gens:[g9add,g9sub,g9mix,g9story,g9storySub]}
+];
+var ALLGENS=[];UNITS.forEach(function(u){ALLGENS=ALLGENS.concat(u.gens)});
+UNITS.push({n:0,title:'Big Review',emo:'🏆',color:'#FFE8CC',gens:ALLGENS,len:10});
+var PER_ROUND=8;
+
+// ---------- speech ----------
+var TTS={voice:null,warned:false,last:null};
+function pickVoice(){var s=window.speechSynthesis;if(!s)return;var vs=s.getVoices()||[],en=vs.filter(function(v){return /^en([-_]|$)/i.test(v.lang)});
+  TTS.voice=en.filter(function(v){return /en[-_]US/i.test(v.lang)&&v.localService})[0]||en.filter(function(v){return /en[-_]US/i.test(v.lang)})[0]||en.filter(function(v){return /en[-_]GB/i.test(v.lang)})[0]||en[0]||null}
+if(window.speechSynthesis){pickVoice();window.speechSynthesis.onvoiceschanged=pickVoice}
+function soundHelp(){if(TTS.warned)return;TTS.warned=true;var d=document.createElement('div');d.className='toast';
+  d.innerHTML='<b>No sound?</b> Turn up the media volume. On Android open Settings → Text-to-speech and choose <b>Speech Services by Google</b> with English installed. <button>OK</button>';
+  d.querySelector('button').onclick=function(){d.remove()};document.body.appendChild(d)}
+function speak(t){try{var s=window.speechSynthesis;if(!t)return;if(!s){soundHelp();return}if(!TTS.voice)pickVoice();
+  var u=new SpeechSynthesisUtterance(t);u.lang=TTS.voice?TTS.voice.lang:'en-US';if(TTS.voice)u.voice=TTS.voice;u.rate=.8;u.pitch=1.1;
+  u.onerror=function(e){if(e&&e.error!=='interrupted'&&e.error!=='canceled')soundHelp()};TTS.last=u;
+  if(s.speaking||s.pending){s.cancel();setTimeout(function(){s.resume();s.speak(u)},120)}else{s.resume();s.speak(u)}}catch(e){soundHelp()}}
+var AC=null;function tone(fs,d){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();var t=AC.currentTime;fs.forEach(function(f,i){var o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;g.gain.setValueAtTime(.0001,t+i*d);g.gain.exponentialRampToValueAtTime(.15,t+i*d+.02);g.gain.exponentialRampToValueAtTime(.0001,t+(i+1)*d);o.connect(g);g.connect(AC.destination);o.start(t+i*d);o.stop(t+(i+1)*d+.05)})}catch(e){}}
+
+// ---------- game ----------
+var PRAISE=['Great!','Super!','Well done!','Yes!','Amazing!','Good job!'];
+var st={screen:'start'};
+function makeRound(u){var n=u.len||PER_ROUND,out=[],seen={},tries=0,pool=[];
+  while(out.length<n&&tries++<300){if(!pool.length)pool=shuffle(u.gens);var q=pool.pop()();if(!q||seen[q.id])continue;seen[q.id]=1;q.unit=u;out.push(q)}
+  return out}
+function begin(u){st={screen:'play',unit:u,qs:makeRound(u),i:0,miss:0,solved:false,score:0};render();sayQ();window.scrollTo(0,0)}
+function sayQ(){var q=st.qs[st.i];if(q)speak(q.say)}
+function pick(o,el){var q=st.qs[st.i];if(st.solved)return;
+  if(o===q.a){st.solved=true;if(!st.miss)st.score++;el.classList.add('right');tone([660,880,1100],.1);speak(q.full);burst(6)}
+  else{st.miss++;el.classList.add('wrong');el.disabled=true;tone([260,200],.15);setTimeout(function(){speak(st.miss===1&&q.hint?q.hint:'Try again')},350)}
+  feedback()}
+function next(){if(st.i+1>=st.qs.length){st.screen='end';render();burst(40);speak(st.score>=Math.ceil(st.qs.length*.75)?'Fantastic! You are a math star!':'Well done! Keep practicing!');return}st.i++;st.miss=0;st.solved=false;render();sayQ();window.scrollTo(0,0)}
+function burst(n){var em=['⭐','🌟','✨','🎉','💛'];for(var i=0;i<n;i++){var d=document.createElement('div');d.className='conf emo';d.textContent=em[R(0,em.length-1)];d.style.left=R(0,96)+'vw';d.style.animationDuration=(R(14,28)/10)+'s';d.style.animationDelay=(R(0,6)/10)+'s';document.body.appendChild(d);setTimeout(function(x){return function(){x.remove()}}(d),3800)}}
+function render(){var app=document.getElementById('app'),h='';
+  if(st.screen==='start'){
+    h='<h1>Hello! Pick a chapter 👇</h1><div class="units">';
+    UNITS.forEach(function(u,i){h+='<button class="card in" data-u="'+i+'"><div class="top" style="background:'+u.color+'">'+(u.n?'<span class="num">Chapter '+u.n+'</span>':'')+'<span class="emo">'+u.emo+'</span></div><div class="name">'+u.title+'</div></button>'});
+    app.innerHTML=h+'</div>';app.querySelectorAll('.card').forEach(function(b){b.onclick=function(){begin(UNITS[+b.dataset.u])}});return}
+  if(st.screen==='end'){var n=st.qs.length,s=st.score,stars=s>=n-1?3:s>=n/2?2:1;
+    h='<div class="end in"><div class="trophy emo">'+(stars===3?'🏆':stars===2?'🥇':'🎈')+'</div><h1>'+(stars===3?'You are a star!':stars===2?'Well done!':'Good try!')+'</h1><div class="stars emo">'+'⭐⭐⭐'.slice(0,stars*2)+'</div><p class="muted" style="font-size:26px;margin:6px 0">'+s+' / '+n+' ⭐</p><div class="endbtns"><button class="go" id="again">Play again ↻</button><button class="ghost" id="home">All chapters</button></div></div>';
+    app.innerHTML=h;document.getElementById('again').onclick=function(){begin(st.unit)};document.getElementById('home').onclick=function(){st.screen='start';render()};return}
+  var q=st.qs[st.i];
+  h+='<div class="bar"><button class="home" id="home" aria-label="Back to chapters">🏠</button><div class="path">';
+  st.qs.forEach(function(x,k){h+='<span class="step'+(k<st.i?' done':k===st.i?' cur':'')+'">'+(k<st.i?'<span class="emo" style="font-size:12px">⭐</span>':'')+'</span>'});
+  h+='</div><div class="home" style="display:grid;place-items:center;font-size:20px;font-weight:800;width:auto;padding:0 14px">⭐ '+st.score+'</div></div><div class="stage in">';
+  h+='<div class="ask"><button class="spk" id="spk" aria-label="Listen again">🔊</button><h2>'+esc(q.head)+'</h2></div>';
+  if(q.vis)h+='<div class="vis" id="vis">'+q.vis+'</div>';
+  var cols=q.cls==='nums'?Math.min(q.opts.length,4):q.cls.indexOf('pics')===0?Math.min(q.opts.length,q.cls==='pics'?4:3):(q.opts.length>2?1:2);
+  if(q.cls==='words'&&q.opts.every(function(o){return o.h.length<14}))cols=q.opts.length>3?2:q.opts.length;
+  h+='<div class="opts '+q.cls+'" style="grid-template-columns:repeat('+cols+',minmax(0,1fr))">';
+  q.opts.forEach(function(o){h+='<button class="opt" data-o="'+esc(o.k)+'">'+o.h+'</button>'});h+='</div>';
+  h+='<div class="fb" id="fb"></div></div>';
+  app.innerHTML=h;
+  document.getElementById('home').onclick=function(){st.screen='start';render()};
+  document.getElementById('spk').onclick=sayQ;
+  app.querySelectorAll('.opt').forEach(function(b){b.onclick=function(){pick(b.dataset.o,b)}});
+}
+function feedback(){var q=st.qs[st.i],fb=document.getElementById('fb');
+  if(st.solved){document.querySelectorAll('.opt').forEach(function(b){b.disabled=true;b.classList.remove('glow')});
+    fb.innerHTML='<div class="msg ok">'+PRAISE[R(0,PRAISE.length-1)]+' <span class="emo">⭐</span></div><button class="go" id="next">'+(st.i+1>=st.qs.length?'Finish 🏁':'Next ➜')+'</button>';
+    var nb=document.getElementById('next');nb.onclick=next;nb.focus();
+    if(q.fill)document.querySelectorAll('#vis .gap').forEach(function(g){g.textContent=q.a})}
+  else{fb.innerHTML='<div class="msg no">Try again! 💪</div>'+(st.miss===1&&q.hint?'<div class="hint">💡 '+esc(q.hint)+'</div>':'');
+    if(st.miss>=2)document.querySelectorAll('.opt').forEach(function(b){if(b.dataset.o===q.a)b.classList.add('glow')})}}
+render();
+if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0&&document.querySelector('link[rel=manifest]')){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js')})}
+</script>
+</body>
+</html>
